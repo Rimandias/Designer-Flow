@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 import { initialState } from './initialState';
-import type { AppState, DefinitionTab, Group } from './types';
+import type { AppState, Collaborator, DefinitionTab, Group } from './types';
+import { catalogItemsFor, findCatalogStage } from '../data/stageCatalog';
+import { buildStage, generateStages, pickableCatalogStages } from './generateStages';
 
 interface AppActions {
   goDashboard: () => void;
@@ -15,12 +17,15 @@ interface AppActions {
   toggleActivity: (stageId: string, actId: string) => void;
   toggleTool: (stageId: string, toolName: string) => void;
   updateActivityField: (activityId: string, field: string, value: unknown) => void;
+  addCollaborator: (stageId: string, name: string, role?: string) => void;
+  removeCollaborator: (stageId: string, collaboratorId: string) => void;
+  addStage: (catalogStageId: string) => void;
+  addActivityFromCatalog: (stageId: string, itemId: string) => void;
 
   onNameChange: (value: string) => void;
   onDescChange: (value: string) => void;
-  addCollaborator: (name: string, role?: string) => void;
-  removeCollaborator: (id: string) => void;
-  toggleFramework: (id: string) => void;
+  setWizardTarget: (stageId: string) => void;
+  toggleStageSelection: (catalogStageId: string, itemId: string) => void;
   wizardNext: () => void;
   wizardBack: () => void;
   wizardFinish: () => void;
@@ -86,7 +91,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState(s => {
       const stage = s.stages.find(st => st.id === id)!;
       const first = stage.activities.find(a => !a.done) || stage.activities[0];
-      return { ...s, screen: 'stage', activeStageId: id, selectedActivityId: { ...s.selectedActivityId, [id]: first.id } };
+      return {
+        ...s,
+        screen: 'stage',
+        activeStageId: id,
+        selectedActivityId: first ? { ...s.selectedActivityId, [id]: first.id } : s.selectedActivityId,
+      };
     });
   }, []);
 
@@ -115,21 +125,64 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       activityData: { ...s.activityData, [activityId]: { ...(s.activityData[activityId] ?? {}), [field]: value } },
     }));
   }, []);
+  const addCollaborator = useCallback((stageId: string, name: string, role: string = 'Colaborador') => {
+    setState(s => ({
+      ...s,
+      stages: s.stages.map(st => st.id !== stageId ? st : { ...st, collaborators: [...st.collaborators, { id: 'c' + Date.now(), name, role } as Collaborator] }),
+    }));
+  }, []);
+  const removeCollaborator = useCallback((stageId: string, collaboratorId: string) => {
+    setState(s => ({
+      ...s,
+      stages: s.stages.map(st => st.id !== stageId ? st : { ...st, collaborators: st.collaborators.filter(c => c.id !== collaboratorId) }),
+    }));
+  }, []);
+  const addStage = useCallback((catalogStageId: string) => {
+    setState(s => {
+      if (s.stages.some(st => st.id === catalogStageId)) return s;
+      const catalogStage = findCatalogStage(catalogStageId);
+      if (!catalogStage) return s;
+      return { ...s, stages: [...s.stages, buildStage(catalogStage, {}, 'todo')] };
+    });
+  }, []);
+  const addActivityFromCatalog = useCallback((stageId: string, itemId: string) => {
+    setState(s => {
+      const catalogStage = findCatalogStage(stageId);
+      if (!catalogStage) return s;
+      const item = catalogItemsFor(catalogStage).find(it => it.id === itemId);
+      if (!item) return s;
+      const section = catalogStage.sections?.find(sec => sec.items.some(it => it.id === itemId))?.id;
+      return {
+        ...s,
+        stages: s.stages.map(st => st.id !== stageId ? st : {
+          ...st,
+          activities: [...st.activities, { id: item.id, label: item.label, done: false, desc: item.desc, section, kind: item.kind }],
+        }),
+      };
+    });
+  }, []);
 
   const onNameChange = useCallback((value: string) => setState(s => ({ ...s, wizardName: value })), []);
   const onDescChange = useCallback((value: string) => setState(s => ({ ...s, wizardDesc: value })), []);
-  const addCollaborator = useCallback((name: string, role: string = 'Colaborador') => {
-    setState(s => ({ ...s, wizardCollaborators: [...s.wizardCollaborators, { id: 'c' + Date.now(), name, role }] }));
+  const setWizardTarget = useCallback((stageId: string) => setState(s => ({ ...s, wizardTargetStageId: stageId })), []);
+  const toggleStageSelection = useCallback((catalogStageId: string, itemId: string) => {
+    setState(s => {
+      const current = s.wizardStageSelections[catalogStageId] ?? [];
+      const next = current.includes(itemId) ? current.filter(id => id !== itemId) : [...current, itemId];
+      return { ...s, wizardStageSelections: { ...s.wizardStageSelections, [catalogStageId]: next } };
+    });
   }, []);
-  const removeCollaborator = useCallback((id: string) => {
-    setState(s => ({ ...s, wizardCollaborators: s.wizardCollaborators.filter(c => c.id !== id) }));
-  }, []);
-  const toggleFramework = useCallback((id: string) => {
-    setState(s => ({ ...s, frameworks: s.frameworks.map(f => f.id === id ? { ...f, checked: !f.checked } : f) }));
-  }, []);
-  const wizardNext = useCallback(() => setState(s => ({ ...s, wizardStep: Math.min(4, s.wizardStep + 1) })), []);
+  const wizardNext = useCallback(() => setState(s => {
+    const maxStep = 1 + pickableCatalogStages(s.wizardTargetStageId).length + 1;
+    return { ...s, wizardStep: Math.min(maxStep, s.wizardStep + 1) };
+  }), []);
   const wizardBack = useCallback(() => setState(s => ({ ...s, wizardStep: Math.max(1, s.wizardStep - 1) })), []);
-  const wizardFinish = useCallback(() => setState(s => ({ ...s, screen: 'map' })), []);
+  const wizardFinish = useCallback(() => setState(s => ({
+    ...s,
+    screen: 'map',
+    activeStageId: null,
+    stages: generateStages(s.wizardTargetStageId, s.wizardStageSelections),
+  })), []);
 
   const setNative = useCallback(() => setState(s => ({ ...s, boardMode: 'native' })), []);
   const setMiro = useCallback(() => setState(s => ({ ...s, boardMode: 'miro' })), []);
@@ -269,7 +322,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const actions: AppActions = {
     goDashboard, goMap, startWizard, openStage, backToDiscovery, goFormBuilder, goFormResults,
     selectActivity, toggleActivity, toggleTool, updateActivityField,
-    onNameChange, onDescChange, addCollaborator, removeCollaborator, toggleFramework, wizardNext, wizardBack, wizardFinish,
+    addCollaborator, removeCollaborator, addStage, addActivityFromCatalog,
+    onNameChange, onDescChange, setWizardTarget, toggleStageSelection, wizardNext, wizardBack, wizardFinish,
     setNative, setMiro, setCanvasRef, addNote, addCard, onNoteDown, onCanvasMove, onCanvasUp, onNoteBlur,
     addTextQuestion, addChoiceQuestion, addRatingQuestion, updateQuestionLabel, deleteQuestion, addOption, updateOption, deleteOption,
     toggleInsight, sendInsights,

@@ -47,6 +47,12 @@ export interface StageSection {
   label: string;
 }
 
+export interface Collaborator {
+  id: string;
+  name: string;
+  role: string;
+}
+
 export interface Stage {
   id: string;
   name: string;
@@ -54,6 +60,7 @@ export interface Stage {
   tools: Tool[];
   activities: Activity[];
   sections?: StageSection[];
+  collaborators: Collaborator[];
 }
 
 export interface BoardNote {
@@ -105,20 +112,8 @@ export interface JourneyPhase {
   opportunities: string;
 }
 
-export interface Framework {
-  id: string;
-  label: string;
-  checked: boolean;
-}
-
 export type BoardMode = 'native' | 'miro';
 export type DefinitionTab = 'affinity' | 'empathy' | 'journey';
-
-export interface Collaborator {
-  id: string;
-  name: string;
-  role: string;
-}
 
 export interface AppState {
   screen: Screen;
@@ -129,8 +124,8 @@ export interface AppState {
   wizardStep: number;
   wizardName: string;
   wizardDesc: string;
-  wizardCollaborators: Collaborator[];
-  frameworks: Framework[];
+  wizardTargetStageId: string;
+  wizardStageSelections: Record<string, string[]>;
   stages: Stage[];
   activityData: Record<string, ActivityDataBag>;
   boardNotes: BoardNote[];

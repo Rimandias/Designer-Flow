@@ -4,12 +4,15 @@ export function Dashboard() {
   const state = useAppState();
   const { goMap, startWizard } = useAppActions();
 
+  const totalStages = state.stages.length;
   const doneStagesCount = state.stages.filter(st => st.status === 'done').length;
   const active = state.stages.find(st => st.status === 'active') || state.stages[0];
   const activeIndex = state.stages.indexOf(active);
   const currentStageLabel = `Etapa ${activeIndex + 1} · ${active.name}`;
-  const overallProgressPct = Math.round((doneStagesCount / 8) * 100);
-  const frameworksSummary = 'Design Thinking + Double Diamond';
+  const overallProgressPct = totalStages ? Math.round((doneStagesCount / totalStages) * 100) : 0;
+  const discoveryStage = state.stages.find(s => s.id === 'discovery');
+  const frameworkNames = discoveryStage?.activities.filter(a => a.section === 'discovery').map(a => a.label) ?? [];
+  const frameworksSummary = frameworkNames.length ? frameworkNames.join(' + ') : 'Nenhum framework selecionado ainda';
 
   return (
     <div>
@@ -29,7 +32,7 @@ export function Dashboard() {
           <div style={{ height: 6, background: 'var(--color-neutral-300)', position: 'relative', borderRadius: 999, overflow: 'hidden' }}>
             <div style={{ position: 'absolute', inset: '0 auto 0 0', background: 'var(--color-accent)', width: `${overallProgressPct}%`, borderRadius: 999 }} />
           </div>
-          <div className="card-meta" style={{ marginTop: 10 }}><span>{doneStagesCount} de 8 etapas concluídas</span></div>
+          <div className="card-meta" style={{ marginTop: 10 }}><span>{doneStagesCount} de {totalStages} etapas concluídas</span></div>
         </div>
         <div className="card elev-sm" style={{ opacity: 0.4, cursor: 'default' }}>
           <div className="card-kicker">Onboarding · Time Web</div>

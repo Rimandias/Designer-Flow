@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { useAppActions, useAppState } from '../state/AppStateContext';
 import { statusInfo } from '../state/statusInfo';
 import { ActivityWidget } from './activities/ActivityWidget';
+import { AddItemDialog } from './AddItemDialog';
+import { StageCollaborators } from './StageCollaborators';
+import { findCatalogStage } from '../data/stageCatalog';
 
 export function StageWorkspace() {
   const state = useAppState();
-  const { goMap, selectActivity, toggleActivity, toggleTool } = useAppActions();
+  const { goMap, selectActivity, toggleActivity, toggleTool, addActivityFromCatalog } = useAppActions();
 
   const stage = state.stages.find(st => st.id === state.activeStageId);
   const [activeSection, setActiveSection] = useState<string | undefined>(() => {
@@ -18,11 +21,17 @@ export function StageWorkspace() {
   const selId = state.selectedActivityId[stage.id];
   const selected = stage.activities.find(a => a.id === selId) || stage.activities[0];
   const doneCount = stage.activities.filter(a => a.done).length;
-  const progressPct = Math.round((doneCount / stage.activities.length) * 100);
+  const progressPct = stage.activities.length ? Math.round((doneCount / stage.activities.length) * 100) : 0;
 
   const visibleActivities = stage.sections
     ? stage.activities.filter(a => a.section === activeSection)
     : stage.activities;
+
+  const catalogStage = findCatalogStage(stage.id);
+  const existingActivityIds = new Set(stage.activities.map(a => a.id));
+  const addableItems = catalogStage?.sections
+    ? (catalogStage.sections.find(sec => sec.id === activeSection)?.items ?? []).filter(it => !existingActivityIds.has(it.id))
+    : (catalogStage?.items ?? []).filter(it => !existingActivityIds.has(it.id));
 
   function handleSectionChange(sectionId: string) {
     setActiveSection(sectionId);
@@ -71,18 +80,30 @@ export function StageWorkspace() {
               <span style={{ fontSize: 13, textDecoration: act.done ? 'line-through' : 'none' }}>{act.label}</span>
             </div>
           ))}
+          <AddItemDialog
+            buttonLabel="+ Adicionar framework/ferramenta"
+            title="Adicionar à etapa"
+            options={addableItems.map(it => ({ id: it.id, label: it.label }))}
+            onSelect={itemId => addActivityFromCatalog(stage.id, itemId)}
+          />
         </div>
         <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <h2 style={{ font: '700 18px var(--font-heading)', margin: 0 }}>{selected.label}</h2>
-          <p style={{ fontSize: 13, opacity: 0.7, margin: 0 }}>{selected.desc}</p>
-          {selected.kind && <ActivityWidget activity={selected} />}
-          <button type="button" className="btn btn-primary" style={{ width: 'fit-content' }} onClick={() => toggleActivity(stage.id, selected.id)}>
-            {selected.done ? 'Reabrir atividade' : 'Marcar como concluída'}
-          </button>
-          <div style={{ height: 6, background: 'var(--color-neutral-300)', marginTop: 8, borderRadius: 999, overflow: 'hidden' }}>
-            <div style={{ height: '100%', background: 'var(--color-accent)', width: `${progressPct}%`, borderRadius: 999 }} />
-          </div>
-          <span style={{ fontSize: 12, opacity: 0.55 }}>{doneCount} de {stage.activities.length} atividades concluídas</span>
+          {selected ? (
+            <>
+              <h2 style={{ font: '700 18px var(--font-heading)', margin: 0 }}>{selected.label}</h2>
+              <p style={{ fontSize: 13, opacity: 0.7, margin: 0 }}>{selected.desc}</p>
+              {selected.kind && <ActivityWidget activity={selected} />}
+              <button type="button" className="btn btn-primary" style={{ width: 'fit-content' }} onClick={() => toggleActivity(stage.id, selected.id)}>
+                {selected.done ? 'Reabrir atividade' : 'Marcar como concluída'}
+              </button>
+              <div style={{ height: 6, background: 'var(--color-neutral-300)', marginTop: 8, borderRadius: 999, overflow: 'hidden' }}>
+                <div style={{ height: '100%', background: 'var(--color-accent)', width: `${progressPct}%`, borderRadius: 999 }} />
+              </div>
+              <span style={{ fontSize: 12, opacity: 0.55 }}>{doneCount} de {stage.activities.length} atividades concluídas</span>
+            </>
+          ) : (
+            <p style={{ fontSize: 13, opacity: 0.6, margin: 0 }}>Nenhum framework ou ferramenta adicionado ainda. Use "+ Adicionar framework/ferramenta" para começar.</p>
+          )}
         </div>
         <div style={{ padding: 22, borderLeft: '1px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="card-kicker">Ferramentas</div>
@@ -100,6 +121,8 @@ export function StageWorkspace() {
               )}
             </div>
           ))}
+          <hr className="hr" style={{ margin: '4px 0' }} />
+          <StageCollaborators stageId={stage.id} collaborators={stage.collaborators} />
         </div>
       </div>
     </div>
