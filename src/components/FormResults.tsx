@@ -27,15 +27,16 @@ function BarRow({ label, pct }: { label: string; pct: number }) {
 export function FormResults() {
   const state = useAppState();
   const { backToDiscovery, goFormBuilder, toggleInsight, sendInsights } = useAppActions();
+  const discoveryName = state.stages.find(s => s.id === 'discovery')?.name ?? 'Descoberta';
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-        <button type="button" className="btn btn-ghost" onClick={backToDiscovery}>← Descoberta</button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
+        <button type="button" className="btn btn-ghost" onClick={backToDiscovery}>← {discoveryName}</button>
         <h1 style={{ font: '700 24px var(--font-heading)', margin: 0, flex: 1 }}>Resultados — 42 respostas</h1>
         <button type="button" className="btn btn-ghost" onClick={goFormBuilder}>Editar formulário</button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
         <div className="card elev-sm">
           <div className="card-title" style={{ fontSize: 14 }}>Como você avalia a facilidade de uso do app hoje?</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>

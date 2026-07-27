@@ -14,11 +14,12 @@ export function FormBuilder() {
     updateQuestionLabel, deleteQuestion, addOption, updateOption, deleteOption,
     addTextQuestion, addChoiceQuestion, addRatingQuestion,
   } = useAppActions();
+  const discoveryName = state.stages.find(s => s.id === 'discovery')?.name ?? 'Descoberta';
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-        <button type="button" className="btn btn-ghost" onClick={backToDiscovery}>← Descoberta</button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
+        <button type="button" className="btn btn-ghost" onClick={backToDiscovery}>← {discoveryName}</button>
         <h1 style={{ font: '700 24px var(--font-heading)', margin: 0, flex: 1 }}>Formulário — Entrevistas quantitativas</h1>
         <button type="button" className="btn btn-primary" onClick={goFormResults}>Ver resultados</button>
       </div>

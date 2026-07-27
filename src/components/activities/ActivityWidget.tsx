@@ -7,12 +7,9 @@ import { HeatmapWidget } from './HeatmapWidget';
 import { QuantFormWidget } from './QuantFormWidget';
 import { BenchmarkWidget } from './BenchmarkWidget';
 import { FrameworkCanvas } from './FrameworkCanvas';
+import { DoubleDiamondLauncher } from './DoubleDiamondLauncher';
 
 const FRAMEWORK_CANVASES: Record<string, { intro: string; columns: string[] }> = {
-  'double-diamond': {
-    intro: 'Preencha cada coluna: o que você já sabe sobre o problema, hipóteses a testar, onde buscar respostas e os insights que forem surgindo.',
-    columns: ['Problema', 'Hipóteses', 'Fontes de pesquisa', 'Insights'],
-  },
   'lean-discovery': {
     intro: 'Registre as hipóteses a validar, o experimento mínimo para testá-las, como medir sucesso e o que aprendeu em cada rodada.',
     columns: ['Hipóteses', 'Experimentos', 'Métricas de sucesso', 'Aprendizados'],
@@ -48,6 +45,7 @@ export function ActivityWidget({ activity }: { activity: Activity }) {
     case 'benchmark':
       return <BenchmarkWidget activityId={activity.id} />;
     case 'double-diamond':
+      return <DoubleDiamondLauncher />;
     case 'lean-discovery':
     case 'empathize':
     case 'continuous-discovery':

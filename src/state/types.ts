@@ -6,7 +6,8 @@ export type Screen =
   | 'definition'
   | 'form-builder'
   | 'form-results'
-  | 'wizard';
+  | 'wizard'
+  | 'double-diamond';
 
 export type StageStatus = 'done' | 'active' | 'todo';
 

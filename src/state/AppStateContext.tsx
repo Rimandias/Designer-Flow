@@ -12,6 +12,8 @@ interface AppActions {
   backToDiscovery: () => void;
   goFormBuilder: () => void;
   goFormResults: () => void;
+  openDoubleDiamond: () => void;
+  backToStage: () => void;
 
   selectActivity: (stageId: string, actId: string) => void;
   toggleActivity: (stageId: string, actId: string) => void;
@@ -103,6 +105,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const backToDiscovery = useCallback(() => setState(s => ({ ...s, screen: 'stage', activeStageId: 'discovery' })), []);
   const goFormBuilder = useCallback(() => setState(s => ({ ...s, screen: 'form-builder', activeStageId: 'discovery' })), []);
   const goFormResults = useCallback(() => setState(s => ({ ...s, screen: 'form-results', activeStageId: 'discovery' })), []);
+  const openDoubleDiamond = useCallback(() => setState(s => ({ ...s, screen: 'double-diamond' })), []);
+  const backToStage = useCallback(() => setState(s => ({ ...s, screen: 'stage' })), []);
 
   const selectActivity = useCallback((stageId: string, actId: string) => {
     setState(s => ({ ...s, selectedActivityId: { ...s.selectedActivityId, [stageId]: actId } }));
@@ -320,7 +324,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const actions: AppActions = {
-    goDashboard, goMap, startWizard, openStage, backToDiscovery, goFormBuilder, goFormResults,
+    goDashboard, goMap, startWizard, openStage, backToDiscovery, goFormBuilder, goFormResults, openDoubleDiamond, backToStage,
     selectActivity, toggleActivity, toggleTool, updateActivityField,
     addCollaborator, removeCollaborator, addStage, addActivityFromCatalog,
     onNameChange, onDescChange, setWizardTarget, toggleStageSelection, wizardNext, wizardBack, wizardFinish,

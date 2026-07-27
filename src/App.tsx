@@ -9,6 +9,7 @@ import { FormResults } from './components/FormResults';
 import { IdeationBoard } from './components/IdeationBoard';
 import { DefinitionCanvas } from './components/definition/DefinitionCanvas';
 import { Wizard } from './components/wizard/Wizard';
+import { DoubleDiamondEditor } from './components/DoubleDiamondEditor';
 
 function Screen() {
   const { screen } = useAppState();
@@ -21,18 +22,39 @@ function Screen() {
     case 'form-builder': return <FormBuilder />;
     case 'form-results': return <FormResults />;
     case 'wizard': return <Wizard />;
+    case 'double-diamond': return <DoubleDiamondEditor />;
     default: return null;
   }
 }
 
 function Shell() {
+  const { screen } = useAppState();
+  const isFullBleedCanvas = screen === 'double-diamond';
+
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--color-bg)', fontFamily: 'var(--font-body)', color: 'var(--color-text)' }}>
+    <div
+      style={{
+        minHeight: '100vh',
+        height: isFullBleedCanvas ? '100vh' : undefined,
+        display: isFullBleedCanvas ? 'flex' : undefined,
+        flexDirection: isFullBleedCanvas ? 'column' : undefined,
+        overflow: isFullBleedCanvas ? 'hidden' : undefined,
+        background: 'var(--color-bg)',
+        fontFamily: 'var(--font-body)',
+        color: 'var(--color-text)',
+      }}
+    >
       <Nav />
       <Breadcrumb />
-      <div style={{ padding: '32px 40px 80px', maxWidth: 1360, margin: '0 auto' }}>
-        <Screen />
-      </div>
+      {isFullBleedCanvas ? (
+        <div style={{ flex: 1, minHeight: 0 }}>
+          <Screen />
+        </div>
+      ) : (
+        <div className="app-content">
+          <Screen />
+        </div>
+      )}
     </div>
   );
 }

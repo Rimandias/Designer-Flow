@@ -16,14 +16,14 @@ export function Dashboard() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 28 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 24, gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 style={{ font: '700 30px var(--font-heading)', margin: 0 }}>Seus projetos</h1>
+          <h1 style={{ font: '700 28px var(--font-heading)', margin: 0 }}>Seus projetos</h1>
           <p style={{ opacity: 0.6, margin: '6px 0 0', fontSize: 13 }}>Time de produto/design · 1 projeto ativo</p>
         </div>
         <button type="button" className="btn btn-primary" onClick={startWizard}>+ Novo projeto</button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
         <div className="card elev-sm" style={{ cursor: 'pointer' }} onClick={goMap}>
           <div className="card-kicker">App bancário · Time Mobile</div>
           <div className="card-title">Designer Flow</div>

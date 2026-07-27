@@ -28,7 +28,7 @@ export function ProjectMap() {
           />
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
         {state.stages.map((st, i) => {
           const info = statusInfo(st.status);
           const toolsSummary = st.tools.length

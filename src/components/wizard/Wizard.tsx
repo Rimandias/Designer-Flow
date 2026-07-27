@@ -41,7 +41,7 @@ export function Wizard() {
 
   return (
     <div style={{ maxWidth: 720 }}>
-      <h1 style={{ font: '700 26px var(--font-heading)', margin: '0 0 20px' }}>Novo projeto</h1>
+      <h1 style={{ font: '700 28px var(--font-heading)', margin: '0 0 20px' }}>Novo projeto</h1>
       <div style={{ display: 'flex', gap: 22, rowGap: 10, borderBottom: '2px solid var(--color-divider)', paddingBottom: 16, marginBottom: 24, flexWrap: 'wrap' }}>
         {stepLabels.map((label, i) => (
           <StepIndicator key={label + i} index={i + 1} label={label} active={state.wizardStep >= i + 1} />
@@ -98,7 +98,7 @@ export function Wizard() {
             currentPickerStage.sections.map(sec => (
               <div key={sec.id} style={{ marginBottom: 18 }}>
                 <div className="card-kicker" style={{ marginBottom: 8 }}>{sec.label}</div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
                   {sec.items.map(it => (
                     <label key={it.id} style={checkboxCardStyle(currentSelection.includes(it.id))}>
                       <input

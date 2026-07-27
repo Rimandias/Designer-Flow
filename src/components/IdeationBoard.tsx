@@ -17,7 +17,7 @@ export function IdeationBoard() {
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
         <button type="button" className="btn btn-ghost" onClick={goMap}>← Mapa</button>
         <h1 style={{ font: '700 24px var(--font-heading)', margin: 0, flex: 1 }}>Ideação</h1>
         <div className="seg" role="radiogroup" aria-label="Modo">

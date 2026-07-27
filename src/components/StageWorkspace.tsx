@@ -42,12 +42,12 @@ export function StageWorkspace() {
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
         <button type="button" className="btn btn-ghost" onClick={goMap}>← Mapa</button>
         <h1 style={{ font: '700 24px var(--font-heading)', margin: 0 }}>{stage.name}</h1>
         <span className={info.cls}>{info.label}</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 300px', border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+      <div className="workspace-grid" style={{ border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
         <div style={{ padding: 22, borderRight: '1px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="card-kicker">Atividades</div>
           {stage.sections && (
