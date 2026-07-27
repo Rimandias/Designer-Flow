@@ -14,6 +14,7 @@ interface AppActions {
   selectActivity: (stageId: string, actId: string) => void;
   toggleActivity: (stageId: string, actId: string) => void;
   toggleTool: (stageId: string, toolName: string) => void;
+  updateActivityField: (activityId: string, field: string, value: unknown) => void;
 
   onNameChange: (value: string) => void;
   onDescChange: (value: string) => void;
@@ -106,6 +107,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState(s => ({
       ...s,
       stages: s.stages.map(st => st.id !== stageId ? st : { ...st, tools: st.tools.map(t => t.name === toolName ? { ...t, connected: !t.connected } : t) }),
+    }));
+  }, []);
+  const updateActivityField = useCallback((activityId: string, field: string, value: unknown) => {
+    setState(s => ({
+      ...s,
+      activityData: { ...s.activityData, [activityId]: { ...(s.activityData[activityId] ?? {}), [field]: value } },
     }));
   }, []);
 
@@ -261,7 +268,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const actions: AppActions = {
     goDashboard, goMap, startWizard, openStage, backToDiscovery, goFormBuilder, goFormResults,
-    selectActivity, toggleActivity, toggleTool,
+    selectActivity, toggleActivity, toggleTool, updateActivityField,
     onNameChange, onDescChange, addCollaborator, removeCollaborator, toggleFramework, wizardNext, wizardBack, wizardFinish,
     setNative, setMiro, setCanvasRef, addNote, addCard, onNoteDown, onCanvasMove, onCanvasUp, onNoteBlur,
     addTextQuestion, addChoiceQuestion, addRatingQuestion, updateQuestionLabel, deleteQuestion, addOption, updateOption, deleteOption,

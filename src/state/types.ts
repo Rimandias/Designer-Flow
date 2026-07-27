@@ -15,14 +15,32 @@ export interface Tool {
   connected: boolean;
 }
 
+export type ActivityKind =
+  | 'interview'
+  | 'freeform'
+  | 'script'
+  | 'analytics'
+  | 'heatmap'
+  | 'quant-form'
+  | 'benchmark'
+  | 'double-diamond'
+  | 'lean-discovery'
+  | 'empathize'
+  | 'continuous-discovery'
+  | 'jtbd';
+
 export interface Activity {
   id: string;
   label: string;
   done: boolean;
   desc: string;
   section?: string;
-  isForm?: boolean;
+  kind?: ActivityKind;
+  freeformLabel?: string;
+  freeformPlaceholder?: string;
 }
+
+export type ActivityDataBag = Record<string, unknown>;
 
 export interface StageSection {
   id: string;
@@ -114,6 +132,7 @@ export interface AppState {
   wizardCollaborators: Collaborator[];
   frameworks: Framework[];
   stages: Stage[];
+  activityData: Record<string, ActivityDataBag>;
   boardNotes: BoardNote[];
   formQuestions: FormQuestion[];
   insights: Insight[];

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useAppActions, useAppState } from '../state/AppStateContext';
 import { statusInfo } from '../state/statusInfo';
+import { ActivityWidget } from './activities/ActivityWidget';
 
 export function StageWorkspace() {
   const state = useAppState();
-  const { goMap, selectActivity, toggleActivity, toggleTool, goFormBuilder, goFormResults } = useAppActions();
+  const { goMap, selectActivity, toggleActivity, toggleTool } = useAppActions();
 
   const stage = state.stages.find(st => st.id === state.activeStageId);
   const [activeSection, setActiveSection] = useState<string | undefined>(() => {
@@ -18,7 +19,6 @@ export function StageWorkspace() {
   const selected = stage.activities.find(a => a.id === selId) || stage.activities[0];
   const doneCount = stage.activities.filter(a => a.done).length;
   const progressPct = Math.round((doneCount / stage.activities.length) * 100);
-  const isFormActivity = !!selected.isForm;
 
   const visibleActivities = stage.sections
     ? stage.activities.filter(a => a.section === activeSection)
@@ -75,15 +75,10 @@ export function StageWorkspace() {
         <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <h2 style={{ font: '700 18px var(--font-heading)', margin: 0 }}>{selected.label}</h2>
           <p style={{ fontSize: 13, opacity: 0.7, margin: 0 }}>{selected.desc}</p>
+          {selected.kind && <ActivityWidget activity={selected} />}
           <button type="button" className="btn btn-primary" style={{ width: 'fit-content' }} onClick={() => toggleActivity(stage.id, selected.id)}>
             {selected.done ? 'Reabrir atividade' : 'Marcar como concluída'}
           </button>
-          {isFormActivity && (
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="btn btn-secondary" onClick={goFormBuilder}>Criar / editar formulário</button>
-              <button type="button" className="btn btn-secondary" onClick={goFormResults}>Ver resultados</button>
-            </div>
-          )}
           <div style={{ height: 6, background: 'var(--color-neutral-300)', marginTop: 8, borderRadius: 999, overflow: 'hidden' }}>
             <div style={{ height: '100%', background: 'var(--color-accent)', width: `${progressPct}%`, borderRadius: 999 }} />
           </div>
