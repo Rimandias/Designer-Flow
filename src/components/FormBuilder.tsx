@@ -47,7 +47,7 @@ export function FormBuilder() {
               </div>
             )}
             {q.type === 'text' && (
-              <div style={{ border: '2px dashed var(--color-divider)', background: 'var(--color-neutral-100)', padding: 10, fontSize: 12, opacity: 0.55 }}>
+              <div style={{ border: '2px dashed var(--color-divider)', borderRadius: 'var(--radius-md)', background: 'var(--color-neutral-100)', padding: 10, fontSize: 12, opacity: 0.55 }}>
                 campo de resposta em texto livre
               </div>
             )}

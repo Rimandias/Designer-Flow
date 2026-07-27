@@ -3,7 +3,7 @@ import { useAppActions, useAppState } from '../../state/AppStateContext';
 function StepIndicator({ index, label, active }: { index: number; label: string; active: boolean }) {
   return (
     <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, opacity: active ? 1 : 0.4 }}>
-      <span style={{ width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'var(--color-accent)' : 'var(--color-neutral-500)', color: 'var(--color-bg)', font: '700 11px var(--font-body)' }}>
+      <span style={{ width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: active ? 'var(--color-accent)' : 'var(--color-neutral-500)', color: '#fff', font: '700 11px var(--font-body)' }}>
         {index}
       </span>
       {label}
@@ -48,7 +48,7 @@ export function Wizard() {
             {state.frameworks.map(fw => (
               <label
                 key={fw.id}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, border: `2px solid ${fw.checked ? 'var(--color-accent)' : 'var(--color-divider)'}`, padding: 12, cursor: 'pointer', fontSize: 13 }}
+                style={{ display: 'flex', alignItems: 'center', gap: 10, border: `2px solid ${fw.checked ? 'var(--color-accent)' : 'var(--color-divider)'}`, borderRadius: 'var(--radius-md)', padding: 12, cursor: 'pointer', fontSize: 13 }}
               >
                 <input type="checkbox" checked={fw.checked} onChange={() => toggleFramework(fw.id)} />
                 {fw.label}
@@ -66,8 +66,8 @@ export function Wizard() {
           <p style={{ fontSize: 13, opacity: 0.65, margin: '0 0 14px' }}>Mapa gerado a partir dos frameworks selecionados:</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {state.stages.map((st, i) => (
-              <div key={st.id} style={{ display: 'flex', alignItems: 'center', gap: 10, border: '2px solid var(--color-divider)', padding: '10px 14px', fontSize: 13 }}>
-                <span style={{ width: 22, height: 22, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-text)', color: 'var(--color-bg)', font: '700 11px var(--font-body)' }}>
+              <div key={st.id} style={{ display: 'flex', alignItems: 'center', gap: 10, border: '2px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '10px 14px', fontSize: 13 }}>
+                <span style={{ width: 22, height: 22, borderRadius: '50%', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-text)', color: '#fff', font: '700 11px var(--font-body)' }}>
                   {i + 1}
                 </span>
                 {st.name}

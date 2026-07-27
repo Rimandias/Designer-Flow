@@ -22,13 +22,13 @@ export function StageWorkspace() {
         <h1 style={{ font: '700 24px var(--font-heading)', margin: 0 }}>{stage.name}</h1>
         <span className={info.cls}>{info.label}</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 300px', borderTop: '2px solid var(--color-divider)' }}>
-        <div style={{ padding: 22, borderRight: '2px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 300px', border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+        <div style={{ padding: 22, borderRight: '1px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="card-kicker">Atividades</div>
           {stage.activities.map(act => (
             <div
               key={act.id}
-              style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, cursor: 'pointer', background: act.id === selId ? 'var(--color-neutral-200)' : 'transparent' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, cursor: 'pointer', background: act.id === selId ? 'var(--color-neutral-200)' : 'transparent', borderRadius: 'var(--radius-sm)' }}
               onClick={() => selectActivity(stage.id, act.id)}
             >
               <input
@@ -53,18 +53,18 @@ export function StageWorkspace() {
               <button type="button" className="btn btn-secondary" onClick={goFormResults}>Ver resultados</button>
             </div>
           )}
-          <div style={{ height: 6, background: 'var(--color-neutral-300)', marginTop: 8 }}>
-            <div style={{ height: '100%', background: 'var(--color-accent)', width: `${progressPct}%` }} />
+          <div style={{ height: 6, background: 'var(--color-neutral-300)', marginTop: 8, borderRadius: 999, overflow: 'hidden' }}>
+            <div style={{ height: '100%', background: 'var(--color-accent)', width: `${progressPct}%`, borderRadius: 999 }} />
           </div>
           <span style={{ fontSize: 12, opacity: 0.55 }}>{doneCount} de {stage.activities.length} atividades concluídas</span>
         </div>
-        <div style={{ padding: 22, borderLeft: '2px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ padding: 22, borderLeft: '1px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="card-kicker">Ferramentas</div>
           {stage.tools.map(tool => (
             <div key={tool.name} className="card elev-sm">
               <div className="card-title" style={{ fontSize: 13 }}>{tool.name}</div>
               {tool.connected ? (
-                <div style={{ border: '2px dashed var(--color-divider)', background: 'var(--color-neutral-100)', padding: 14, fontSize: 12, opacity: 0.6, textAlign: 'center', marginTop: 8 }}>
+                <div style={{ border: '2px dashed var(--color-divider)', borderRadius: 'var(--radius-md)', background: 'var(--color-neutral-100)', padding: 14, fontSize: 12, opacity: 0.6, textAlign: 'center', marginTop: 8 }}>
                   preview de dados sincronizados
                 </div>
               ) : (

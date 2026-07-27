@@ -17,8 +17,8 @@ function BarRow({ label, pct }: { label: string; pct: number }) {
   return (
     <>
       <div style={{ fontSize: 12 }}>{label} <span style={{ opacity: 0.5 }}>— {pct}%</span></div>
-      <div style={{ height: 8, background: 'var(--color-neutral-300)' }}>
-        <div style={{ height: '100%', width: `${pct}%`, background: 'var(--color-accent)' }} />
+      <div style={{ height: 8, background: 'var(--color-neutral-300)', borderRadius: 999, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${pct}%`, background: 'var(--color-accent)', borderRadius: 999 }} />
       </div>
     </>
   );
@@ -55,7 +55,7 @@ export function FormResults() {
           {state.insights.map(ins => (
             <label
               key={ins.id}
-              style={{ display: 'flex', alignItems: 'flex-start', gap: 10, border: '2px solid var(--color-divider)', padding: '10px 12px', fontSize: 13, cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'flex-start', gap: 10, border: '2px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '10px 12px', fontSize: 13, cursor: 'pointer' }}
             >
               <input type="checkbox" checked={ins.checked} onChange={() => toggleInsight(ins.id)} />
               "{ins.text}"

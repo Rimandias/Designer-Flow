@@ -26,8 +26,8 @@ export function Dashboard() {
           <div className="card-title">Designer Flow</div>
           <p className="card-body">{frameworksSummary}</p>
           <div style={{ margin: '10px 0' }}><span className="tag tag-accent">{currentStageLabel}</span></div>
-          <div style={{ height: 6, background: 'var(--color-neutral-300)', position: 'relative' }}>
-            <div style={{ position: 'absolute', inset: '0 auto 0 0', background: 'var(--color-accent)', width: `${overallProgressPct}%` }} />
+          <div style={{ height: 6, background: 'var(--color-neutral-300)', position: 'relative', borderRadius: 999, overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', inset: '0 auto 0 0', background: 'var(--color-accent)', width: `${overallProgressPct}%`, borderRadius: 999 }} />
           </div>
           <div className="card-meta" style={{ marginTop: 10 }}><span>{doneStagesCount} de 8 etapas concluídas</span></div>
         </div>

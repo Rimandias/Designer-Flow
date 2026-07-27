@@ -11,7 +11,7 @@ export function GroupsBoard() {
       <button type="button" className="btn btn-secondary" style={{ marginBottom: 14 }} onClick={addGroup}>+ Grupo</button>
       <div style={{ display: 'flex', gap: 16, overflowX: 'auto', paddingBottom: 8 }}>
         {groups.map(grp => (
-          <div key={grp.id} style={{ flex: 'none', width: 240, border: '2px solid var(--color-divider)', background: 'var(--color-bg)', display: 'flex', flexDirection: 'column', gap: 10, padding: 14 }}>
+          <div key={grp.id} style={{ flex: 'none', width: 240, border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-sm)', background: 'var(--color-bg)', display: 'flex', flexDirection: 'column', gap: 10, padding: 14 }}>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <input
                 className="input"

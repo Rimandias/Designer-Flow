@@ -27,7 +27,7 @@ function Screen() {
 
 function Shell() {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--color-neutral-100)', fontFamily: 'var(--font-body)', color: 'var(--color-text)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--color-bg)', fontFamily: 'var(--font-body)', color: 'var(--color-text)' }}>
       <Nav />
       <Breadcrumb />
       <div style={{ padding: '32px 40px 80px', maxWidth: 1360, margin: '0 auto' }}>
