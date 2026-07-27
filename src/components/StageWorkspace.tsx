@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAppActions, useAppState } from '../state/AppStateContext';
 import { statusInfo } from '../state/statusInfo';
 
@@ -6,6 +7,10 @@ export function StageWorkspace() {
   const { goMap, selectActivity, toggleActivity, toggleTool, goFormBuilder, goFormResults } = useAppActions();
 
   const stage = state.stages.find(st => st.id === state.activeStageId);
+  const [activeSection, setActiveSection] = useState<string | undefined>(() => {
+    const selected = stage?.activities.find(a => a.id === state.selectedActivityId[stage.id]);
+    return selected?.section ?? stage?.sections?.[0]?.id;
+  });
   if (!stage) return null;
 
   const info = statusInfo(stage.status);
@@ -13,7 +18,18 @@ export function StageWorkspace() {
   const selected = stage.activities.find(a => a.id === selId) || stage.activities[0];
   const doneCount = stage.activities.filter(a => a.done).length;
   const progressPct = Math.round((doneCount / stage.activities.length) * 100);
-  const isFormActivity = stage.id === 'discovery' && selected.id === 'a2';
+  const isFormActivity = !!selected.isForm;
+
+  const visibleActivities = stage.sections
+    ? stage.activities.filter(a => a.section === activeSection)
+    : stage.activities;
+
+  function handleSectionChange(sectionId: string) {
+    setActiveSection(sectionId);
+    const first = stage!.activities.find(a => a.section === sectionId && !a.done)
+      || stage!.activities.find(a => a.section === sectionId);
+    if (first) selectActivity(stage!.id, first.id);
+  }
 
   return (
     <div>
@@ -25,7 +41,22 @@ export function StageWorkspace() {
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 300px', border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
         <div style={{ padding: 22, borderRight: '1px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="card-kicker">Atividades</div>
-          {stage.activities.map(act => (
+          {stage.sections && (
+            <div className="seg" role="radiogroup" aria-label="Área" style={{ marginBottom: 4, alignSelf: 'flex-start' }}>
+              {stage.sections.map(sec => (
+                <label key={sec.id} className="seg-opt">
+                  <input
+                    type="radio"
+                    name="stage-section"
+                    checked={activeSection === sec.id}
+                    onChange={() => handleSectionChange(sec.id)}
+                  />
+                  {sec.label}
+                </label>
+              ))}
+            </div>
+          )}
+          {visibleActivities.map(act => (
             <div
               key={act.id}
               style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, cursor: 'pointer', background: act.id === selId ? 'var(--color-neutral-200)' : 'transparent', borderRadius: 'var(--radius-sm)' }}

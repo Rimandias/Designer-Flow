@@ -1,4 +1,5 @@
 import { useAppActions, useAppState } from '../../state/AppStateContext';
+import { CollaboratorsStep } from './CollaboratorsStep';
 
 function StepIndicator({ index, label, active }: { index: number; label: string; active: boolean }) {
   return (
@@ -16,16 +17,17 @@ export function Wizard() {
   const { onNameChange, onDescChange, toggleFramework, wizardNext, wizardBack, wizardFinish } = useAppActions();
 
   const anyFrameworkChecked = state.frameworks.some(f => f.checked);
-  const noFrameworkSelected = state.wizardStep === 2 && !anyFrameworkChecked;
-  const wizardNextDisabled = state.wizardStep === 2 && !anyFrameworkChecked;
+  const noFrameworkSelected = state.wizardStep === 3 && !anyFrameworkChecked;
+  const wizardNextDisabled = state.wizardStep === 3 && !anyFrameworkChecked;
 
   return (
     <div style={{ maxWidth: 720 }}>
       <h1 style={{ font: '700 26px var(--font-heading)', margin: '0 0 20px' }}>Novo projeto</h1>
-      <div style={{ display: 'flex', gap: 22, borderBottom: '2px solid var(--color-divider)', paddingBottom: 16, marginBottom: 24 }}>
+      <div style={{ display: 'flex', gap: 22, borderBottom: '2px solid var(--color-divider)', paddingBottom: 16, marginBottom: 24, flexWrap: 'wrap' }}>
         <StepIndicator index={1} label="Informações" active={state.wizardStep >= 1} />
-        <StepIndicator index={2} label="Frameworks" active={state.wizardStep >= 2} />
-        <StepIndicator index={3} label="Revisar mapa" active={state.wizardStep >= 3} />
+        <StepIndicator index={2} label="Colaboradores" active={state.wizardStep >= 2} />
+        <StepIndicator index={3} label="Frameworks" active={state.wizardStep >= 3} />
+        <StepIndicator index={4} label="Revisar mapa" active={state.wizardStep >= 4} />
       </div>
 
       {state.wizardStep === 1 && (
@@ -41,7 +43,9 @@ export function Wizard() {
         </div>
       )}
 
-      {state.wizardStep === 2 && (
+      {state.wizardStep === 2 && <CollaboratorsStep />}
+
+      {state.wizardStep === 3 && (
         <div>
           <p style={{ fontSize: 13, opacity: 0.65, margin: '0 0 14px' }}>Escolha quantos frameworks quiser combinar — as 8 etapas se ajustam às técnicas selecionadas.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
@@ -61,7 +65,7 @@ export function Wizard() {
         </div>
       )}
 
-      {state.wizardStep === 3 && (
+      {state.wizardStep === 4 && (
         <div>
           <p style={{ fontSize: 13, opacity: 0.65, margin: '0 0 14px' }}>Mapa gerado a partir dos frameworks selecionados:</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -81,10 +85,10 @@ export function Wizard() {
         {state.wizardStep > 1 && (
           <button type="button" className="btn btn-ghost" onClick={wizardBack}>Voltar</button>
         )}
-        {state.wizardStep < 3 && (
+        {state.wizardStep < 4 && (
           <button type="button" className="btn btn-primary" disabled={wizardNextDisabled} onClick={wizardNext}>Continuar</button>
         )}
-        {state.wizardStep === 3 && (
+        {state.wizardStep === 4 && (
           <button type="button" className="btn btn-primary" onClick={wizardFinish}>Criar projeto</button>
         )}
       </div>

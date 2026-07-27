@@ -9,6 +9,7 @@ export const initialState: AppState = {
   wizardStep: 1,
   wizardName: 'Designer Flow',
   wizardDesc: 'Pesquisa e redesenho do app bancário',
+  wizardCollaborators: [],
   frameworks: [
     { id: 'dt', label: 'Design Thinking', checked: true },
     { id: 'dd', label: 'Double Diamond', checked: true },
@@ -25,10 +26,18 @@ export const initialState: AppState = {
         { name: 'Dovetail', connected: true },
         { name: 'Hotjar', connected: false },
       ],
+      sections: [
+        { id: 'discovery', label: 'Discovery' },
+        { id: 'pesquisas', label: 'Pesquisas' },
+      ],
       activities: [
-        { id: 'a1', label: 'Entrevistas com usuários', done: true, desc: 'Roteiro de perguntas abertas, 6-8 participantes recrutados, sessões gravadas e registradas no Dovetail.' },
-        { id: 'a2', label: 'Formulário quantitativo', done: true, desc: 'Formulário nativo criado no sistema — edite as perguntas ou veja os resultados coletados.' },
-        { id: 'a3', label: 'Canvas Jobs to Be Done', done: false, desc: 'Mapear o job funcional, social e emocional por trás do uso do app.' },
+        { id: 'd1', label: 'Double Diamond (Discover)', done: false, desc: 'Fase de exploração ampla do problema, mapeando o espaço antes de convergir para um foco.', section: 'discovery' },
+        { id: 'd2', label: 'Lean Discovery', done: false, desc: 'Ciclos rápidos de validação de hipóteses de negócio e de usuário com o mínimo de esforço.', section: 'discovery' },
+        { id: 'd3', label: 'Design Thinking (Empathize)', done: false, desc: 'Imersão e empatia com o usuário para entender necessidades, dores e contexto de uso.', section: 'discovery' },
+        { id: 'd4', label: 'Continuous Discovery Habits (Teresa Torres)', done: false, desc: 'Ritmo contínuo de conversas semanais com clientes para gerar insights de forma constante.', section: 'discovery' },
+        { id: 'd5', label: 'Jobs To Be Done (JTBD)', done: false, desc: 'Mapear o job funcional, social e emocional por trás do uso do app.', section: 'discovery' },
+        { id: 'p1', label: 'Entrevistas com usuários', done: true, desc: 'Roteiro de perguntas abertas, 6-8 participantes recrutados, sessões gravadas e registradas no Dovetail.', section: 'pesquisas' },
+        { id: 'p2', label: 'Formulário quantitativo', done: true, desc: 'Formulário nativo criado no sistema — edite as perguntas ou veja os resultados coletados.', section: 'pesquisas', isForm: true },
       ],
     },
     {

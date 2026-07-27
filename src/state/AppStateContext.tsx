@@ -17,6 +17,8 @@ interface AppActions {
 
   onNameChange: (value: string) => void;
   onDescChange: (value: string) => void;
+  addCollaborator: (name: string, role?: string) => void;
+  removeCollaborator: (id: string) => void;
   toggleFramework: (id: string) => void;
   wizardNext: () => void;
   wizardBack: () => void;
@@ -109,10 +111,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const onNameChange = useCallback((value: string) => setState(s => ({ ...s, wizardName: value })), []);
   const onDescChange = useCallback((value: string) => setState(s => ({ ...s, wizardDesc: value })), []);
+  const addCollaborator = useCallback((name: string, role: string = 'Colaborador') => {
+    setState(s => ({ ...s, wizardCollaborators: [...s.wizardCollaborators, { id: 'c' + Date.now(), name, role }] }));
+  }, []);
+  const removeCollaborator = useCallback((id: string) => {
+    setState(s => ({ ...s, wizardCollaborators: s.wizardCollaborators.filter(c => c.id !== id) }));
+  }, []);
   const toggleFramework = useCallback((id: string) => {
     setState(s => ({ ...s, frameworks: s.frameworks.map(f => f.id === id ? { ...f, checked: !f.checked } : f) }));
   }, []);
-  const wizardNext = useCallback(() => setState(s => ({ ...s, wizardStep: Math.min(3, s.wizardStep + 1) })), []);
+  const wizardNext = useCallback(() => setState(s => ({ ...s, wizardStep: Math.min(4, s.wizardStep + 1) })), []);
   const wizardBack = useCallback(() => setState(s => ({ ...s, wizardStep: Math.max(1, s.wizardStep - 1) })), []);
   const wizardFinish = useCallback(() => setState(s => ({ ...s, screen: 'map' })), []);
 
@@ -254,7 +262,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const actions: AppActions = {
     goDashboard, goMap, startWizard, openStage, backToDiscovery, goFormBuilder, goFormResults,
     selectActivity, toggleActivity, toggleTool,
-    onNameChange, onDescChange, toggleFramework, wizardNext, wizardBack, wizardFinish,
+    onNameChange, onDescChange, addCollaborator, removeCollaborator, toggleFramework, wizardNext, wizardBack, wizardFinish,
     setNative, setMiro, setCanvasRef, addNote, addCard, onNoteDown, onCanvasMove, onCanvasUp, onNoteBlur,
     addTextQuestion, addChoiceQuestion, addRatingQuestion, updateQuestionLabel, deleteQuestion, addOption, updateOption, deleteOption,
     toggleInsight, sendInsights,

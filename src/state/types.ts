@@ -20,6 +20,13 @@ export interface Activity {
   label: string;
   done: boolean;
   desc: string;
+  section?: string;
+  isForm?: boolean;
+}
+
+export interface StageSection {
+  id: string;
+  label: string;
 }
 
 export interface Stage {
@@ -28,6 +35,7 @@ export interface Stage {
   status: StageStatus;
   tools: Tool[];
   activities: Activity[];
+  sections?: StageSection[];
 }
 
 export interface BoardNote {
@@ -88,6 +96,12 @@ export interface Framework {
 export type BoardMode = 'native' | 'miro';
 export type DefinitionTab = 'affinity' | 'empathy' | 'journey';
 
+export interface Collaborator {
+  id: string;
+  name: string;
+  role: string;
+}
+
 export interface AppState {
   screen: Screen;
   activeStageId: string | null;
@@ -97,6 +111,7 @@ export interface AppState {
   wizardStep: number;
   wizardName: string;
   wizardDesc: string;
+  wizardCollaborators: Collaborator[];
   frameworks: Framework[];
   stages: Stage[];
   boardNotes: BoardNote[];
